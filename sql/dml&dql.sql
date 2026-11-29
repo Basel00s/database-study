@@ -1,8 +1,8 @@
-use Company
+-- use Company
 
 --add new column to employees table
-alter table employees
-add salary int
+-- alter table employees
+-- add salary int
 
 -- ----------- Data Manipulation Language --------------
 -- --===================================================
@@ -11,8 +11,8 @@ add salary int
 -- -- 1.1 Simple Insert  (Insert Just Only One Row)
 -- --===============================================
 
-insert into Employees
-values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
+-- insert into Employees
+-- values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
 
 -- Insert into Employees
 -- values('aya','ahmed','f','6/19/1999',2000,Null,1)
@@ -76,32 +76,32 @@ values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
 -- -------------------------------------------------------------------------
 -- ---------------- Data Query Language Category ----------------------------
 -- ---------------------------------------------------------------------------
--- use ITI
+use ITI
 
 -- -- Display All Data For All Students
 -- -------------------------------------
--- select *
--- from Student
+select *
+from Student
 
 -- --------------------------------------------------------------
 -- -- Display First Name , Lsat Name And Age For All Students
 -- --------------------------------------------------------------
--- select St_Fname,St_Lname,St_Age
--- from Student
+select St_Fname,St_Lname,St_Age
+from Student
 
 -- ------------------------------------------------------------------
 -- -- Display Id , First Name , Address And Age For Specific Student
 -- -------------------------------------------------------------------
--- select  St_Id,St_Fname,St_Address
--- from Student 
--- where St_Id=3
+select  St_Id,St_Fname,St_Address
+from Student 
+where St_Id=3
 
 -- ---------------------------------------------------------------------------------
 -- -- Display Id , First Name And Age For Students That Their Age is More Than 23
 -- -----------------------------------------------------------------------------------
--- select St_Id,St_Fname, St_Age
--- from Student
--- where St_Age >23
+SELECT St_id,St_fname,St_Age
+FROM Student
+WHERE St_age > 23
 -- -----------------------------------------------------------------------------------
 -- -- Display Id , First Name And Age For Students That Their Age is in Range 23 , 30
 -- -----------------------------------------------------------------------------------
@@ -142,8 +142,8 @@ values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
 --   select St_Id,St_Fname,St_Address
 -- from Student
 -- where St_Address !='Cairo' and  St_Address <>'alex'
-  
-  
+
+
 --   select  St_Id,St_Fname,St_Address
 -- from Student
 -- where St_Address not in('cairo','alex')
@@ -269,11 +269,9 @@ values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
 -- from Student S left outer join Department D
 -- on D.Dept_Id=S.Dept_Id
 
-
--- select S.St_Fname,D.Dept_Name
--- from Department D  left  join Student S 
--- on D.Dept_Id=S.Dept_Id
-
+SELECT s.st_name ,d.dept_name
+FROM department d LEFT JOIN  student s
+on  d.dept_id = s.dept_id
 
 
 --  ----------------------------------------------------------------------
@@ -341,17 +339,9 @@ values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
 -- -----------------------------------------------------------
 -- -- Multiple-Table Joins 
 -- ------------------------
--- select  S.St_Fname ,C.Crs_Name ,SC.Grade
--- from Student S, hr.Course C, Stud_Course SC
--- where S.St_Id=SC.St_Id and C.Crs_Id= SC.Crs_Id and SC.Grade> 100
-
--- select S.St_Fname ,C.Crs_Name ,SC.Grade
--- from Student S inner join Stud_Course SC
--- on S.St_Id= SC.St_Id inner join hr.Course C
--- on C.Crs_Id=SC.Crs_Id 
--- where Sc.Grade>100
-
-
+select s.st_fname,c.Crs_name,sc.grade 
+from student s , course c , Stud_Course sc
+where s.St_Id = sc.St_id and c.Crs_Id = sc.Crs_Id
 
 
 -- -----------------------------------------------------------
@@ -360,15 +350,13 @@ values ('Mariam','ali','F','5/12/2000',Null,Null,15000)
 -- -- Update 
 -- ------------
 -- --increase student live in cairo 10 grade
-
--- select *
--- from Student S, Stud_Course SC
--- where S.St_Id= SC.St_Id and S.St_Address='Cairo'
--- update SC
--- set SC.Grade +=10  
--- from Student S, Stud_Course SC
--- where S.St_Id= SC.St_Id and S.St_Address='Cairo'
-
+select s.st_fname,sc.grade
+from  student s , Stud_Course sc
+where s.St_id = sc.St_id and s.St_Address ='cairo'
+update sc
+set sc.grade += 10
+from  student s , Stud_Course sc
+where s.St_id = sc.St_id and s.St_Address ='cairo'
 
 -- ------------------------------------------------------------
 -- -- Delete 
